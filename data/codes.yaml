@@ -1,0 +1,349 @@
+# Top US chargeback reason codes by network. Sourced from public Visa /
+# Mastercard / Amex / Discover dispute reason guides.
+# Numbers below are illustrative defaults; production should pull
+# Chargebacks911's industry stats for win rates.
+
+codes:
+  # ---- Visa (post-VCR 2018) ----
+  - code: "10.1"
+    network: visa
+    title: "EMV Liability Shift Counterfeit Fraud"
+    short: "Counterfeit chip card used at non-EMV terminal"
+    customer_claim: "I didn't make this purchase"
+    win_rate_pct: 30
+  - code: "10.2"
+    network: visa
+    title: "EMV Liability Shift Non-Counterfeit Fraud"
+    short: "Lost/stolen card used at non-EMV terminal"
+    customer_claim: "My card was stolen and used"
+    win_rate_pct: 25
+  - code: "10.3"
+    network: visa
+    title: "Other Fraud — Card-Present Environment"
+    short: "In-person fraud claim other than 10.1/10.2"
+    customer_claim: "I was there but didn't authorize this"
+    win_rate_pct: 35
+  - code: "10.4"
+    network: visa
+    title: "Other Fraud — Card-Absent Environment"
+    short: "Online/phone fraud claim"
+    customer_claim: "Someone used my card online without permission"
+    win_rate_pct: 25
+  - code: "10.5"
+    network: visa
+    title: "Visa Fraud Monitoring Program"
+    short: "Merchant flagged in fraud monitoring"
+    customer_claim: "(network-initiated, not customer)"
+    win_rate_pct: 15
+  - code: "11.1"
+    network: visa
+    title: "Card Recovery Bulletin"
+    short: "Card on warning bulletin not declined"
+    customer_claim: "(network-initiated)"
+    win_rate_pct: 20
+  - code: "11.2"
+    network: visa
+    title: "Declined Authorization"
+    short: "Auth was declined but txn still settled"
+    customer_claim: "(network-initiated)"
+    win_rate_pct: 10
+  - code: "11.3"
+    network: visa
+    title: "No Authorization"
+    short: "Transaction processed without authorization"
+    customer_claim: "(network-initiated)"
+    win_rate_pct: 10
+  - code: "12.1"
+    network: visa
+    title: "Late Presentment"
+    short: "Settled outside the network's time window"
+    customer_claim: "(network-initiated)"
+    win_rate_pct: 30
+  - code: "12.2"
+    network: visa
+    title: "Incorrect Transaction Code"
+    short: "Wrong txn code used"
+    customer_claim: "(network-initiated)"
+    win_rate_pct: 60
+  - code: "12.3"
+    network: visa
+    title: "Incorrect Currency"
+    short: "Wrong currency code"
+    customer_claim: "(network-initiated)"
+    win_rate_pct: 60
+  - code: "12.4"
+    network: visa
+    title: "Incorrect Account Number"
+    short: "Wrong account on the txn"
+    customer_claim: "(network-initiated)"
+    win_rate_pct: 50
+  - code: "12.5"
+    network: visa
+    title: "Incorrect Amount"
+    short: "Settled amount differs from auth"
+    customer_claim: "I was charged a different amount than agreed"
+    win_rate_pct: 55
+  - code: "12.6.1"
+    network: visa
+    title: "Duplicate Processing"
+    short: "Same txn processed twice"
+    customer_claim: "I was charged twice for the same thing"
+    win_rate_pct: 40
+  - code: "12.6.2"
+    network: visa
+    title: "Paid by Other Means"
+    short: "Customer paid with cash/another card"
+    customer_claim: "I already paid for this in cash"
+    win_rate_pct: 35
+  - code: "12.7"
+    network: visa
+    title: "Invalid Data"
+    short: "Required fields missing/invalid"
+    customer_claim: "(network-initiated)"
+    win_rate_pct: 60
+  - code: "13.1"
+    network: visa
+    title: "Merchandise/Services Not Received"
+    short: "Customer paid but didn't get the goods"
+    customer_claim: "I never received what I paid for"
+    win_rate_pct: 45
+  - code: "13.2"
+    network: visa
+    title: "Cancelled Recurring"
+    short: "Recurring billed after cancel"
+    customer_claim: "I cancelled but you kept charging me"
+    win_rate_pct: 30
+  - code: "13.3"
+    network: visa
+    title: "Not as Described or Defective"
+    short: "Item didn't match description"
+    customer_claim: "What I got was not what was advertised"
+    win_rate_pct: 35
+  - code: "13.4"
+    network: visa
+    title: "Counterfeit Merchandise"
+    short: "Customer claims item is fake"
+    customer_claim: "This item is counterfeit"
+    win_rate_pct: 40
+  - code: "13.5"
+    network: visa
+    title: "Misrepresentation"
+    short: "Customer says product was misrepresented"
+    customer_claim: "The merchant misrepresented this product"
+    win_rate_pct: 30
+  - code: "13.6"
+    network: visa
+    title: "Credit Not Processed"
+    short: "Refund promised but not issued"
+    customer_claim: "I was promised a refund that never came"
+    win_rate_pct: 20
+  - code: "13.7"
+    network: visa
+    title: "Cancelled Merchandise/Services"
+    short: "Order cancelled but charged"
+    customer_claim: "I cancelled this order before it shipped"
+    win_rate_pct: 35
+  - code: "13.8"
+    network: visa
+    title: "Original Credit Transaction Not Accepted"
+    short: "OCT refund rejected"
+    customer_claim: "(disbursement-initiated)"
+    win_rate_pct: 45
+
+  # ---- Mastercard ----
+  - code: "4837"
+    network: mastercard
+    title: "No Cardholder Authorization"
+    short: "MC fraud — non-cardholder used card"
+    customer_claim: "I didn't authorize this transaction"
+    win_rate_pct: 25
+  - code: "4853"
+    network: mastercard
+    title: "Cardholder Dispute"
+    short: "Quality, service, recurring, or credit issue"
+    customer_claim: "There's a problem with what I bought"
+    win_rate_pct: 35
+  - code: "4855"
+    network: mastercard
+    title: "Goods/Services Not Provided"
+    short: "Order paid but not delivered"
+    customer_claim: "I paid but never received my order"
+    win_rate_pct: 45
+  - code: "4860"
+    network: mastercard
+    title: "Credit Not Processed"
+    short: "Promised refund not issued"
+    customer_claim: "You promised me a refund and never sent it"
+    win_rate_pct: 20
+  - code: "4863"
+    network: mastercard
+    title: "Cardholder Does Not Recognize"
+    short: "Customer doesn't recognize the txn"
+    customer_claim: "I don't remember this charge"
+    win_rate_pct: 50
+  - code: "4870"
+    network: mastercard
+    title: "Chip Liability Shift"
+    short: "EMV chip card, magstripe used at chip terminal"
+    customer_claim: "(fraud-related)"
+    win_rate_pct: 25
+
+  # ---- American Express ----
+  - code: "F14"
+    network: amex
+    title: "Missing Signature"
+    short: "Sales receipt missing required signature"
+    customer_claim: "I never signed for this"
+    win_rate_pct: 50
+  - code: "F24"
+    network: amex
+    title: "No Cardmember Authorization"
+    short: "Card used without authorization"
+    customer_claim: "I didn't authorize this"
+    win_rate_pct: 25
+  - code: "F29"
+    network: amex
+    title: "Card Not Present"
+    short: "CNP fraud claim"
+    customer_claim: "I didn't make this online charge"
+    win_rate_pct: 25
+  - code: "F30"
+    network: amex
+    title: "EMV Counterfeit"
+    short: "Counterfeit EMV card claim"
+    customer_claim: "This was a counterfeit card"
+    win_rate_pct: 30
+  - code: "C02"
+    network: amex
+    title: "Credit Not Processed"
+    short: "Refund not received"
+    customer_claim: "I'm owed a refund that never came"
+    win_rate_pct: 25
+  - code: "C04"
+    network: amex
+    title: "Goods/Services Returned or Refused"
+    short: "Customer returned/refused but charged"
+    customer_claim: "I returned this and was still charged"
+    win_rate_pct: 35
+  - code: "C05"
+    network: amex
+    title: "Goods/Services Cancelled"
+    short: "Service cancelled but charged"
+    customer_claim: "I cancelled before service started"
+    win_rate_pct: 35
+  - code: "C08"
+    network: amex
+    title: "Goods/Services Not Received or Only Partially Received"
+    short: "Order didn't arrive or partial"
+    customer_claim: "My order never came / was incomplete"
+    win_rate_pct: 45
+  - code: "C18"
+    network: amex
+    title: "No Show or CARDeposit Cancelled"
+    short: "Hotel no-show or CARDeposit dispute"
+    customer_claim: "I cancelled my hotel reservation"
+    win_rate_pct: 50
+  - code: "C28"
+    network: amex
+    title: "Cancelled Recurring Billing"
+    short: "Recurring charge after cancel"
+    customer_claim: "I cancelled the subscription, you still charged"
+    win_rate_pct: 30
+  - code: "C31"
+    network: amex
+    title: "Goods/Services Not as Described"
+    short: "Item not as described"
+    customer_claim: "What I got didn't match what was advertised"
+    win_rate_pct: 35
+  - code: "C32"
+    network: amex
+    title: "Goods/Services Damaged or Defective"
+    short: "Item arrived damaged"
+    customer_claim: "It arrived damaged"
+    win_rate_pct: 40
+  - code: "P01"
+    network: amex
+    title: "Unassigned Card Number"
+    short: "Txn against an unassigned account"
+    customer_claim: "(processor-initiated)"
+    win_rate_pct: 60
+  - code: "P03"
+    network: amex
+    title: "Credit Processed as Charge"
+    short: "Refund accidentally posted as a sale"
+    customer_claim: "(processor-initiated)"
+    win_rate_pct: 70
+  - code: "P04"
+    network: amex
+    title: "Charge Processed as Credit"
+    short: "Sale accidentally posted as a refund"
+    customer_claim: "(processor-initiated)"
+    win_rate_pct: 70
+  - code: "P05"
+    network: amex
+    title: "Incorrect Charge Amount"
+    short: "Settled amount wrong"
+    customer_claim: "I was charged the wrong amount"
+    win_rate_pct: 55
+  - code: "P07"
+    network: amex
+    title: "Late Submission"
+    short: "Charge submitted past time window"
+    customer_claim: "(processor-initiated)"
+    win_rate_pct: 40
+  - code: "P08"
+    network: amex
+    title: "Duplicate Charge"
+    short: "Same txn submitted twice"
+    customer_claim: "I see the same charge twice"
+    win_rate_pct: 50
+
+  # ---- Discover ----
+  - code: "UA01"
+    network: discover
+    title: "Fraud Card-Present Transaction"
+    short: "In-person fraud"
+    customer_claim: "I didn't make this in-person purchase"
+    win_rate_pct: 30
+  - code: "UA02"
+    network: discover
+    title: "Fraud Card-Not-Present Transaction"
+    short: "Online/phone fraud"
+    customer_claim: "Someone used my card online without permission"
+    win_rate_pct: 25
+  - code: "UA10"
+    network: discover
+    title: "Cardholder Disputes"
+    short: "Quality, service, recurring, credit"
+    customer_claim: "There's a problem with my purchase"
+    win_rate_pct: 35
+  - code: "AT"
+    network: discover
+    title: "Authorization Noncompliance"
+    short: "No authorization or auth declined"
+    customer_claim: "(network-initiated)"
+    win_rate_pct: 15
+  - code: "RG"
+    network: discover
+    title: "Non-Receipt of Goods or Services"
+    short: "Customer paid, didn't get the goods"
+    customer_claim: "I never got what I paid for"
+    win_rate_pct: 45
+  - code: "RM"
+    network: discover
+    title: "Cardholder Disputes Quality"
+    short: "Quality complaint"
+    customer_claim: "What I got wasn't worth what I paid"
+    win_rate_pct: 30
+  - code: "DP"
+    network: discover
+    title: "Duplicate Processing"
+    short: "Same txn twice"
+    customer_claim: "Charged twice for the same thing"
+    win_rate_pct: 50
+  - code: "IC"
+    network: discover
+    title: "Illegible Sales Data"
+    short: "Receipt unreadable"
+    customer_claim: "(processor-initiated)"
+    win_rate_pct: 50
